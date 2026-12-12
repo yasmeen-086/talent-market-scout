@@ -1,0 +1,42 @@
+name: Build portable cloud model runtime
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: quay.io/pypa/manylinux_2_28_x86_64
+    timeout-minutes: 20
+    steps:
+      - name: Build llama.cpp for Linux x86-64
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b8038 -o source.tgz
+          mkdir source
+          tar -xzf source.tgz --strip-components=1 -C source
+          /opt/python/cp312-cp312/bin/pip install --disable-pip-version-check 'cmake<5' ninja
+          export PATH="/opt/python/cp312-cp312/bin:$PATH"
+          cmake -S source -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc" \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
+            -DLLAMA_OPENSSL=OFF -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          cmake --build build --target llama-server -j 4
+          strip build/bin/llama-server
+          build/bin/llama-server --version
+          ldd build/bin/llama-server
+          mkdir bundle
+          cp build/bin/llama-server source/LICENSE bundle/
+          tar -C bundle -czf llama-server-linux-x64.tar.gz llama-server LICENSE
+          sha256sum llama-server-linux-x64.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llama-server-linux-x64
+          path: llama-server-linux-x64.tar.gz
+          if-no-files-found: error
