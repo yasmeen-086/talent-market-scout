@@ -1,0 +1,175 @@
+{
+  "summary": "The Remotive search found 1 relevant posting for Data Engineer · United States, representing 1 identifiable employer. Pay evidence is too thin to recommend a salary band from this sample.",
+  "insights": [
+    {
+      "finding": "Found 1 unique relevant posting in the Remotive sample using a search window up to 90 days.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    },
+    {
+      "finding": "0 of 1 dated posting appeared in the past 14 days.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    },
+    {
+      "finding": "Lemon.io appeared on 1 posting.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    },
+    {
+      "finding": "0 of 1 posting (0%) disclosed identifiable pay.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    },
+    {
+      "finding": "No postings supplied comparable annualised pay in USD.",
+      "confidence": "Low",
+      "posting_count": 0,
+      "posting_ids": []
+    },
+    {
+      "finding": "Airflow appeared on 1 of 1 relevant posting.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    },
+    {
+      "finding": "AWS appeared on 1 of 1 relevant posting.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "remotive:2091137"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Engineer",
+    "salary_band": null,
+    "lead_skills": []
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Provisional planning label because the posting sample is too thin to rate hiring difficulty.",
+  "run_notes": {
+    "source": "remotive",
+    "mode": "live",
+    "as_of": "2026-12-12",
+    "model": "qwen2.5-3b-instruct",
+    "request": {
+      "role": "Data Engineer",
+      "location": "United States",
+      "country": "us",
+      "seniority": "any",
+      "work_mode": "remote",
+      "currency": null,
+      "target": 5
+    },
+    "clarification": [
+      {
+        "question": "What specific role should I search for? For example, Data Engineer or Civil Engineer.",
+        "answer": "Data Engineer"
+      },
+      {
+        "question": "Which region is the remote worker based in? Enter a country, region, or Worldwide.",
+        "answer": "United States"
+      }
+    ],
+    "searches": [
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 30,
+        "page": 1,
+        "returned": 0,
+        "selected_by": "model",
+        "error": null
+      },
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 30,
+        "page": 2,
+        "returned": 0,
+        "selected_by": "default",
+        "error": null
+      },
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 60,
+        "page": 1,
+        "returned": 1,
+        "selected_by": "default",
+        "error": null
+      },
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 60,
+        "page": 3,
+        "returned": 0,
+        "selected_by": "model",
+        "error": null
+      },
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 90,
+        "page": 1,
+        "returned": 1,
+        "selected_by": "default",
+        "error": null
+      },
+      {
+        "query": "Data Engineer",
+        "location": "United States",
+        "days": 90,
+        "page": 3,
+        "returned": 0,
+        "selected_by": "model",
+        "error": null
+      }
+    ],
+    "postings_reviewed": 1,
+    "postings_analysed": 1,
+    "target": 5,
+    "broadening_rounds": 2,
+    "assumptions": [
+      "Collected 1 of the 5 target postings. Treat this sample as directional.",
+      "Remotive covers remote roles. The sample includes postings open worldwide or explicitly listing the requested region.",
+      "Posting volume describes the fetched sample. It cannot estimate the total market or candidate supply.",
+      "The outlook is a demand-side ad competition proxy. It omits candidate supply and time-to-fill.",
+      "Hourly rates use 2,080 hours per year. Mixed, ambiguous and unsupported currencies are excluded without FX conversion.",
+      "Confidence reflects evidence coverage and sample size. Thirty supporting postings can qualify for High and ten for Medium."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "remotive:2091137",
+      "title": "Senior Data Engineer",
+      "employer": "Lemon.io",
+      "location": "LATAM, Europe, USA, Canada, APAC",
+      "posted": "2026-11-11",
+      "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+      "skills": [
+        "Airflow",
+        "AWS"
+      ],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    }
+  ]
+}

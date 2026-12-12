@@ -153,6 +153,10 @@ def show_money(value: float, currency: str) -> str:
     return f"{currency} {value:,.0f}"
 
 
+def postings_label(count: int) -> str:
+    return "posting" if count == 1 else "postings"
+
+
 def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | None) -> MarketBrief:
     request = state["request"]
     evidence = state.get("evidence", [])
@@ -194,15 +198,15 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
         insights.append(Insight(finding=text, confidence=confidence, posting_count=count, posting_ids=supporting_ids))
 
     window = [30, 60, 90][state["round"]]
-    insight(f"Found {size} unique relevant postings in the {source.title()} sample using a "
+    insight(f"Found {size} unique relevant {postings_label(size)} in the {source.title()} sample using a "
             f"search window up to {window} days.", ids, partial=size < request.target)
     if dated:
-        insight(f"{len(recent)} of {len(dated)} dated postings were published in the past 14 days.",
+        insight(f"{len(recent)} of {len(dated)} dated {postings_label(len(dated))} appeared in the past 14 days.",
                 dated, partial=len(dated) < size)
     for employer, supporters in sorted(by_employer.items(), key=lambda item: (-len(item[1]), item[0]))[:3]:
-        insight(f"{display_names[employer]} appeared on {len(supporters)} postings.", supporters)
+        insight(f"{display_names[employer]} appeared on {len(supporters)} {postings_label(len(supporters))}.", supporters)
     if size:
-        insight(f"{len(reported_pay)} of {size} postings ({len(reported_pay) / size:.0%}) disclosed "
+        insight(f"{len(reported_pay)} of {size} {postings_label(size)} ({len(reported_pay) / size:.0%}) disclosed "
                 "identifiable pay.", ids, partial=not bool(usable_pay))
     currency = output_currency(state)
     band = None
@@ -213,13 +217,13 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
                 f"The middle 50% ran from {show_money(band.p25, currency)} to "
                 f"{show_money(band.p75, currency)}.", usable_pay, partial=len(salaries) / size < 0.5)
     else:
-        insight(f"Only {len(salaries)} postings supplied comparable annualised pay in {currency}.",
-                usable_pay)
+        pay_count = "No postings" if not salaries else "One posting"
+        insight(f"{pay_count} supplied comparable annualised pay in {currency}.", usable_pay)
 
     lead_skills = []
     for skill, supporters in sorted(by_skill.items(), key=lambda item: (-len(item[1]), item[0]))[:5]:
         name = display_names[skill]
-        insight(f"{name} appeared on {len(supporters)} of {size} relevant postings.",
+        insight(f"{name} appeared on {len(supporters)} of {size} relevant {postings_label(size)}.",
                 supporters, cap=degraded)
         if len(supporters) >= 2:
             lead_skills.append(name)
@@ -253,9 +257,10 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
         "Confidence reflects evidence coverage and sample size. Thirty supporting postings can qualify for High and ten for Medium.",
     ])
     context = f"{request.role} · {request.location}"
+    employer_unit = "employer" if distinct == 1 else "employers"
     summary = (
-        f"The {source.title()} search found {size} relevant postings for {context}, representing "
-        f"{distinct} identifiable employers. "
+        f"The {source.title()} search found {size} relevant {postings_label(size)} for {context}, representing "
+        f"{distinct} identifiable {employer_unit}. "
         + (f"{len(salaries)} postings supplied comparable pay in {currency}."
            if band and len(salaries) >= 5 else "Pay evidence is too thin to recommend a salary band from this sample.")
     )

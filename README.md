@@ -87,6 +87,6 @@ The graph state is defined in [scout/schema.py](scout/schema.py). The request, q
 - The model can miss title synonyms, relevance details, or rare skills. It retries invalid batch responses once, then uses exact-title matching and a small skill dictionary. Run notes identify the fallback. The API client retries a short transient timeout or rate limit and records a longer outage in the brief.
 - The memory checkpointer survives pauses within one Python process. Restarting the CLI or server clears its threads. Remotive data is cached for six hours per client, so long-lived sessions reuse the feed.
 
-See the [example briefs](samples/), [one-page write-up](WRITEUP.md), and [demo narration](DEMO.md).
+See the [example briefs](samples/), [one-page write-up](WRITEUP.md), [recorded walkthrough](https://github.com/yasmeen-086/talent-market-scout/releases/tag/walkthrough-v1), and [demo narration](DEMO.md).
 
 Sources and implementation references include the [Remotive API and attribution terms](https://remotive.com/remote-jobs/api), [Adzuna API](https://developer.adzuna.com/activedocs), [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api).
