@@ -36,6 +36,8 @@ def markdown(brief: MarketBrief) -> str:
         f"- Reviewed {notes.postings_reviewed}; analysed {notes.postings_analysed}; "
         f"target {notes.target}; broadening rounds {notes.broadening_rounds}.",
     ])
+    if notes.model:
+        lines.append(f"- Configured model: {notes.model}")
     if notes.clarification:
         for pair in notes.clarification:
             lines.append(f"- **Asked** {pair.question} **Answer** {pair.answer or '(empty)'}")

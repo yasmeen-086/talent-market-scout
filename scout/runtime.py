@@ -21,9 +21,10 @@ def setup(source=None):
     key = os.getenv("OPENAI_API_KEY", "").strip()
     if not key:
         raise ValueError("Add OPENAI_API_KEY to .env to run the model-backed agent.")
+    base_url = os.getenv("OPENAI_BASE_URL") or None
     model = ChatOpenAI(
         model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), api_key=key,
-        temperature=0, timeout=35, max_retries=0,
+        base_url=base_url, temperature=0, timeout=90 if base_url else 35, max_retries=0,
     )
     return build_graph(client, model)
 

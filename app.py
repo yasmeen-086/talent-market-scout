@@ -14,7 +14,10 @@ if "run" not in st.session_state:
     with st.form("intake"):
         role = st.text_input("Job title", placeholder="Full-Stack Developer")
         location = st.text_input("Location or remote hiring region", placeholder="United States")
-        source = st.selectbox("Jobs API", ["remotive", "adzuna"], format_func=str.title)
+        source = st.selectbox(
+            "Jobs API", ["remotive", "adzuna"], format_func=str.title,
+            help="Use Remotive for remote hiring regions or Adzuna for city and metro searches.",
+        )
         with st.expander("Search options"):
             country = st.text_input("Country code for Adzuna and default currency", "us", max_chars=2)
             seniority = st.selectbox("Seniority", ["any", "junior", "mid", "senior", "lead"])

@@ -173,6 +173,9 @@ def test_salary_requires_literal_currency_and_period_and_annualises_hourly():
     unclear_item = item.model_copy(update={"pay": item.pay.model_copy(update={"quote": ambiguous})})
     evidence = get_evidence(posting(description=ambiguous), unclear_item, "USD")
     assert evidence.pay_disclosed and evidence.annual_midpoint is None
+    mixed = quote.replace("to USD", "to CAD")
+    mixed_item = item.model_copy(update={"pay": item.pay.model_copy(update={"quote": mixed})})
+    assert get_evidence(posting(description=mixed), mixed_item, "USD").annual_midpoint is None
 
 
 def test_adzuna_excludes_predictions_and_filters_work_mode(monkeypatch):
@@ -196,3 +199,25 @@ def test_adzuna_excludes_predictions_and_filters_work_mode(monkeypatch):
     actual, predicted = client.search("Data Engineer", request, 30, 1, TODAY)
     assert get_evidence(actual, None, "USD").annual_midpoint == 110_000
     assert not get_evidence(predicted, None, "USD").pay_disclosed
+
+
+def test_invalid_batch_ids_retry_then_report_fallback():
+    class MalformedModel(Model):
+        calls = 0
+
+        def with_structured_output(self, schema, **kwargs):
+            if schema is SearchPlan:
+                return super().with_structured_output(schema, **kwargs)
+
+            def invoke(messages):
+                self.calls += 1
+                return BatchAnalysis(items=[])
+            return SimpleNamespace(invoke=invoke)
+
+    model = MalformedModel()
+    graph = build_graph(Feed([posting()]), model, as_of=TODAY)
+    _, state = start(graph, HiringRequest(role="Data Engineer", location="Worldwide", target=1))
+    brief = state["brief"]
+    assert model.calls == 2
+    assert brief.run_notes.postings_analysed == 1
+    assert any("Analysis fallback" in note for note in brief.run_notes.assumptions)

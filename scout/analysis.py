@@ -94,17 +94,24 @@ def pay_from_evidence(posting: Posting, item: PostingAnalysis | None, target_cur
     numbers = {
         float(value.replace(",", "")) * (1000 if suffix else 1)
         for value, suffix in PAY_TOKEN.findall(quote)
+        if "," not in value or re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", value)
     }
     if not {pay.low, pay.high} <= numbers:
         return bool(lines), None
-    known_currency = re.search(CURRENCY_MARKERS.get(pay.currency, rf"\b{pay.currency}\b"), quote, re.I)
+    currencies = {
+        code for code in set(CURRENCY.values()) | {pay.currency}
+        if re.search(CURRENCY_MARKERS.get(code, rf"\b{code}\b"), quote, re.I)
+    }
+    periods = {period for period, pattern in PERIOD.items() if re.search(pattern, quote, re.I)}
+    if len(currencies) > 1 or len(periods) > 1:
+        return True, None
     # Adzuna is scoped to one country. A bare dollar sign in a remote feed is ambiguous.
     domestic_dollar = (
         posting.source == "adzuna" and pay.currency == target_currency
         and pay.currency in {"USD", "CAD", "AUD", "NZD", "SGD"} and "$" in quote
-        and not any(re.search(pattern, quote, re.I) for pattern in CURRENCY_MARKERS.values())
+        and not currencies
     )
-    if not (known_currency or domestic_dollar) or pay.currency != target_currency:
+    if not (pay.currency in currencies or domestic_dollar) or pay.currency != target_currency:
         return True, None
     annual = (pay.low + pay.high) / 2 * (2080 if pay.period == "hour" else 1)
     return True, annual
@@ -120,7 +127,8 @@ def get_evidence(posting: Posting, item: PostingAnalysis | None, currency: str) 
         }
     else:
         for skill in item.skills:
-            name = ALIASES.get(skill.name.casefold(), skill.name.strip())
+            raw_name = skill.name.strip()
+            name = ALIASES.get(raw_name.casefold(), raw_name)
             aliases = SKILL_NAMES.get(name, (name,))
             if (
                 name and skill.quote.casefold() in posting.description.casefold()
@@ -145,7 +153,7 @@ def show_money(value: float, currency: str) -> str:
     return f"{currency} {value:,.0f}"
 
 
-def make_brief(state: ScoutState, source, mode, as_of: date) -> MarketBrief:
+def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | None) -> MarketBrief:
     request = state["request"]
     evidence = state.get("evidence", [])
     size = len(evidence)
@@ -258,7 +266,7 @@ def make_brief(state: ScoutState, source, mode, as_of: date) -> MarketBrief:
         ),
         hiring_outlook=outlook, outlook_reason=reason,
         run_notes=RunNotes(
-            source=source, mode=mode, as_of=as_of.isoformat(), request=request,
+            source=source, mode=mode, as_of=as_of.isoformat(), model=model_name, request=request,
             clarification=state.get("clarification", []), searches=state.get("searches", []),
             postings_reviewed=len(state["seen"]), postings_analysed=size, target=request.target,
             broadening_rounds=state["round"], assumptions=notes,

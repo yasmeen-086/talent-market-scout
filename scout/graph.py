@@ -62,7 +62,8 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
                       terms(request.role)).strip()
         location = terms(request.location)
         questions = []
-        if role in GENERIC_ROLES or role in VAGUE_LOCATIONS or role in {"n a", "unknown", "no preference"}:
+        generic = role in GENERIC_ROLES or role in VAGUE_LOCATIONS
+        if generic or role in {"n a", "unknown", "no preference", "the usual", "unsure"}:
             questions.append(Question(field="role", prompt="What specific role should I search for? For example, Data Engineer or Civil Engineer."))
         needs_location = location in VAGUE_LOCATIONS
         if client.source == "remotive":
@@ -113,7 +114,7 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
                 notes.append("Search planning fallback used the exact requested title.")
         else:
             notes.append("Search planning fallback used the exact requested title in offline verification.")
-        return {"plan": SearchPlan(aliases=aliases[:5]), "round": 0, "seen": {},
+        return {"plan": SearchPlan(aliases=aliases[:5]), "as_of": today().isoformat(), "round": 0, "seen": {},
                 "searches": [], "notes": notes}
 
     def fetch(state: ScoutState) -> dict:
@@ -121,6 +122,7 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
         round_number = state["round"]
         titles = state["plan"].aliases[:1] if round_number == 0 else state["plan"].aliases
         days = DAY_WINDOWS[round_number]
+        reference_date = date.fromisoformat(state["as_of"])
         location = re.sub(r"\s*\((?:statewide|nationwide)\)\s*$", "", request.location, flags=re.I)
         scope = request.model_copy(update={"location": location})
         history = state["searches"].copy()
@@ -129,7 +131,7 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
         @tool
         def search_jobs(title: str, page: int) -> list[Posting]:
             """Search the public jobs API for one allowed title and result page."""
-            return client.search(title, scope, days, page, today())
+            return client.search(title, scope, days, page, reference_date)
 
         # Always probe the requested title and use the model for up to two complementary queries.
         selected = {(titles[0], 1): "default"}
@@ -244,7 +246,10 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
         return {"round": state["round"] + 1}
 
     def write_brief(state: ScoutState) -> dict:
-        return {"brief": make_brief(state, client.source, mode, today())}
+        return {"brief": make_brief(
+            state, client.source, mode, date.fromisoformat(state["as_of"]),
+            getattr(model, "model_name", None),
+        )}
 
     builder = StateGraph(ScoutState)
     for node in (assess_request, clarify, plan, fetch, analyse_batch, pool, broaden, write_brief):

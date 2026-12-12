@@ -119,6 +119,7 @@ class RunNotes(BaseModel):
     source: Source
     mode: Literal["live", "replay"]
     as_of: str
+    model: str | None = None
     request: HiringRequest
     clarification: list[Clarification]
     searches: list[SearchAttempt]
@@ -144,6 +145,7 @@ class ScoutState(TypedDict, total=False):
     questions: list[Question]
     clarification: list[Clarification]
     plan: SearchPlan
+    as_of: str
     round: int
     seen: dict[str, Posting]
     searches: list[SearchAttempt]
