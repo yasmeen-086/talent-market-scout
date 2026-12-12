@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
+from threading import Lock
 from time import sleep
 from urllib.parse import urlsplit
 
@@ -101,6 +102,7 @@ class JobsClient:
         self._remotive_feed: list[dict] | None = None
         self._remotive_loaded_at: datetime | None = None
         self._remotive_error: str | None = None
+        self._remotive_lock = Lock()
 
     def _get(self, url: str, params: dict | None = None) -> list[dict]:
         for attempt in range(2):
@@ -182,24 +184,29 @@ class JobsClient:
                 output.append(posting)
         return output
 
+    def _remote_feed(self) -> list[dict]:
+        with self._remotive_lock:
+            now = datetime.now(UTC)
+            if self._remotive_loaded_at is None or (
+                now - self._remotive_loaded_at
+            ).total_seconds() >= 21600:
+                self._remotive_loaded_at = now
+                try:
+                    self._remotive_feed = self._get("https://remotive.com/api/remote-jobs")
+                    self._remotive_error = None
+                except JobsUnavailable as exc:
+                    self._remotive_error = str(exc)
+            if self._remotive_error:
+                raise JobsUnavailable(self._remotive_error)
+            return self._remotive_feed or []
+
     def _remotive(self, query, request, days, page, as_of) -> list[Posting]:
         if request.work_mode not in {"any", "remote"}:
             raise JobsUnavailable("Remotive covers remote roles. Select Adzuna for local work modes.")
-        now = datetime.now(UTC)
-        if self._remotive_loaded_at is None or (
-            now - self._remotive_loaded_at
-        ).total_seconds() >= 21600:
-            self._remotive_loaded_at = now
-            try:
-                self._remotive_feed = self._get("https://remotive.com/api/remote-jobs")
-                self._remotive_error = None
-            except JobsUnavailable as exc:
-                self._remotive_error = str(exc)
-        if self._remotive_error:
-            raise JobsUnavailable(self._remotive_error)
+        rows = self._remote_feed()
         wanted = terms(request.location)
         output = []
-        for row in self._remotive_feed or []:
+        for row in rows:
             title = clean(row.get("title"))
             location = clean(row.get("candidate_required_location"))
             allowed = {terms(part) for part in re.split(r"[,;/|]", location)}

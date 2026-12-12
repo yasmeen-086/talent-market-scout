@@ -52,7 +52,16 @@ class BatchState(TypedDict):
     request: HiringRequest
 
 
-def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: date | None = None, mode="live"):
+def build_graph(
+    client: JobsClient, model=None, *, checkpointer=None, as_of: date | None = None,
+    mode="live", structured_method="function_calling", batch_size=BATCH_SIZE,
+):
+    def model_prompt(prompt: str, schema) -> SystemMessage:
+        if structured_method == "json_mode":
+            shape = json.dumps(schema.model_json_schema(), separators=(",", ":"))
+            prompt += f" Return one JSON object matching this schema: {shape}"
+        return SystemMessage(content=prompt)
+
     def today() -> date:
         return as_of or datetime.now(UTC).date()
 
@@ -193,8 +202,8 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
         pending = state["pending"]
         if not pending:
             return "pool"
-        return [Send("analyse_batch", {"postings": pending[index:index + BATCH_SIZE], "request": state["request"]})
-                for index in range(0, len(pending), BATCH_SIZE)]
+        return [Send("analyse_batch", {"postings": pending[index:index + batch_size], "request": state["request"]})
+                for index in range(0, len(pending), batch_size)]
 
     def analyse_batch(batch: BatchState) -> dict:
         postings = batch["postings"]
@@ -216,8 +225,8 @@ def build_graph(client: JobsClient, model=None, *, checkpointer=None, as_of: dat
             ) for item in postings]}, ensure_ascii=False)
             for attempt in range(2):
                 try:
-                    result = model.with_structured_output(BatchAnalysis, method="function_calling").invoke([
-                        SystemMessage(content=prompt if attempt == 0 else prompt + " Include all IDs, with empty skills when unsupported."),
+                    result = model.with_structured_output(BatchAnalysis, method=structured_method).invoke([
+                        model_prompt(prompt if attempt == 0 else prompt + " Include all IDs, with empty skills when unsupported.", BatchAnalysis),
                         HumanMessage(content=payload),
                     ])
                     if result and sorted(item.id for item in result.items) == sorted(item.id for item in postings):

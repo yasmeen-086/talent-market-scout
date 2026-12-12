@@ -90,3 +90,9 @@ The graph state is defined in [scout/schema.py](scout/schema.py). The request, q
 See the [example briefs](samples/), [one-page write-up](WRITEUP.md), [recorded walkthrough](https://github.com/yasmeen-086/talent-market-scout/releases/tag/walkthrough-v1), and [demo narration](DEMO.md).
 
 Sources and implementation references include the [Remotive API and attribution terms](https://remotive.com/remote-jobs/api), [Adzuna API](https://developer.adzuna.com/activedocs), [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api).
+
+## Host the remote-jobs demo
+
+The Community Cloud entry point is `cloud_app.py`. It installs the root dependencies and starts a compact Qwen 2.5 model on the same Linux host. It downloads checksum-verified release assets on the first research request. No hosted inference credentials are needed. The demo uses Remotive and shares its cached feed across visitors. CPU inference and the first download can take longer than the local setup.
+
+Create a Streamlit Community Cloud app from `main`, select `cloud_app.py`, and choose Python 3.12 or newer. The original `app.py` entry point remains available for local use with either jobs provider. [Community Cloud deployment docs](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
