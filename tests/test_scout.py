@@ -289,3 +289,45 @@ def test_recommended_salary_band_requires_five_comparable_postings(matching_curr
     else:
         assert brief.recommendations.salary_band is None
         assert "4 comparable USD disclosures. The recommendation requires at least 5." in report
+
+
+@pytest.mark.parametrize(
+    ("location", "source", "country", "override", "expected"),
+    [
+        ("United Kingdom", "himalayas", "us", None, "GBP"),
+        ("Germany", "himalayas", "us", None, "EUR"),
+        ("India", "himalayas", "us", None, "INR"),
+        ("Brazil", "himalayas", "us", None, "BRL"),
+        ("Japan", "himalayas", "us", None, "JPY"),
+        ("United Kingdom", "himalayas", "us", "USD", "USD"),
+        ("Worldwide", "himalayas", "ca", None, "CAD"),
+        ("London", "adzuna", "gb", None, "GBP"),
+    ],
+)
+def test_currency_defaults_and_overrides(location, source, country, override, expected):
+    from scout.analysis import output_currency
+
+    request = HiringRequest(role="Data Engineer", location=location, country=country, currency=override)
+    assert output_currency(request, source) == expected
+
+
+def test_clarified_country_controls_which_salaries_reach_the_band():
+    class UKFeed(Feed):
+        source = "himalayas"
+
+    rows = [
+        posting(i).model_copy(update={
+            "source": "himalayas", "native_salary_low": 60_000 + i * 1_000,
+            "native_salary_high": 70_000 + i * 1_000,
+            "native_currency": "GBP" if i < 5 else "USD",
+        })
+        for i in range(6)
+    ]
+    graph = build_graph(UKFeed(rows), Model(), as_of=TODAY)
+    config, state = start(graph, HiringRequest(role="Engineer", location="Remote", target=6))
+    assert len(pending_questions(state)) == 2
+    state = resume(graph, config, {"role": "Data Engineer", "location": "United Kingdom"})
+    brief = state["brief"]
+    assert brief.run_notes.salary_currency == "GBP"
+    assert brief.recommendations.salary_band.currency == "GBP"
+    assert sum(row.annual_midpoint is not None for row in brief.evidence) == 5

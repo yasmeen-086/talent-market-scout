@@ -9,6 +9,7 @@ from .schema import MarketBrief
 def markdown(brief: MarketBrief) -> str:
     notes = brief.run_notes
     request = notes.request
+    currency = notes.salary_currency or output_currency(request, notes.source)
     rec = brief.recommendations
     pay_count = sum(row.annual_midpoint is not None for row in brief.evidence)
     lines = [
@@ -21,7 +22,6 @@ def markdown(brief: MarketBrief) -> str:
                      f"with a median of {show_money(pay.median, pay.currency)}. "
                      f"Based on {pay_count} comparable postings.")
     else:
-        currency = output_currency({"request": request})
         lines.append(f"- **Annual salary band** {pay_count} comparable {currency} disclosures. "
                      f"The recommendation requires at least {MIN_PAY_DISCLOSURES}.")
     skills = ", ".join(rec.lead_skills) if rec.lead_skills else "No skill had enough supporting postings."
@@ -37,6 +37,7 @@ def markdown(brief: MarketBrief) -> str:
         f"**{brief.hiring_outlook}** · {brief.outlook_reason}",
         "", "## Run notes", "",
         f"- {notes.source.title()} · {notes.mode} · {notes.as_of}",
+        f"- Salary currency **{currency}**.",
         f"- Reviewed {notes.postings_reviewed}; analysed {notes.postings_analysed}; "
         f"target {notes.target}; broadening rounds {notes.broadening_rounds}.",
     ])

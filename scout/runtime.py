@@ -15,8 +15,8 @@ from .schema import HiringRequest
 def setup(source=None):
     load_dotenv()
     source = source or os.getenv("JOBS_SOURCE", "remotive")
-    if source not in {"adzuna", "remotive"}:
-        raise ValueError("Set JOBS_SOURCE to remotive or adzuna.")
+    if source not in {"adzuna", "himalayas", "remotive"}:
+        raise ValueError("Set JOBS_SOURCE to remotive, himalayas or adzuna.")
     client = JobsClient(source, os.getenv("ADZUNA_APP_ID", ""), os.getenv("ADZUNA_APP_KEY", ""))
     key = os.getenv("OPENAI_API_KEY", "").strip()
     if not key:
@@ -26,6 +26,8 @@ def setup(source=None):
         model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), api_key=key,
         base_url=base_url, temperature=0, timeout=90 if base_url else 35, max_retries=0,
     )
+    if source == "himalayas":
+        return build_graph(client, model, batch_size=2, limit_to_target=True)
     return build_graph(client, model)
 
 

@@ -120,6 +120,7 @@ class RunNotes(BaseModel):
     mode: Literal["live", "replay"]
     as_of: str
     model: str | None = None
+    salary_currency: str | None = None
     request: HiringRequest
     clarification: list[Clarification]
     searches: list[SearchAttempt]

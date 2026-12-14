@@ -5,10 +5,12 @@ from collections import Counter
 from datetime import date
 from statistics import median, quantiles
 
-from .jobs import CURRENCY, terms, title_matches
+from babel.numbers import get_territory_currencies
+
+from .jobs import CURRENCY, remote_country, terms, title_matches
 from .schema import (
-    Evidence, Insight, MarketBrief, Posting, PostingAnalysis, Recommendations, RunNotes,
-    SalaryBand, ScoutState,
+    Evidence, HiringRequest, Insight, MarketBrief, Posting, PostingAnalysis, Recommendations,
+    RunNotes, SalaryBand, ScoutState, Source,
 )
 
 MIN_PAY_DISCLOSURES = 5
@@ -146,9 +148,12 @@ def get_evidence(posting: Posting, item: PostingAnalysis | None, currency: str) 
     )
 
 
-def output_currency(state: ScoutState) -> str:
-    request = state["request"]
-    return request.currency or CURRENCY.get(request.country, "USD")
+def output_currency(request: HiringRequest, source: Source) -> str:
+    if request.currency:
+        return request.currency
+    country = remote_country(request.location) if source != "adzuna" else None
+    territory = country.alpha_2 if country else request.country.upper()
+    return next(iter(get_territory_currencies(territory)), "USD")
 
 
 def show_money(value: float, currency: str) -> str:
@@ -210,7 +215,7 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
     if size:
         insight(f"{len(reported_pay)} of {size} {postings_label(size)} ({len(reported_pay) / size:.0%}) disclosed "
                 "identifiable pay.", ids, partial=not bool(usable_pay))
-    currency = output_currency(state)
+    currency = output_currency(request, source)
     band = None
     if len(salaries) >= 2:
         p25, _, p75 = quantiles(salaries, n=4, method="inclusive")
@@ -275,6 +280,7 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
         hiring_outlook=outlook, outlook_reason=reason,
         run_notes=RunNotes(
             source=source, mode=mode, as_of=as_of.isoformat(), model=model_name, request=request,
+            salary_currency=currency,
             clarification=state.get("clarification", []), searches=state.get("searches", []),
             postings_reviewed=len(state["seen"]), postings_analysed=size, target=request.target,
             broadening_rounds=state["round"], assumptions=notes,

@@ -25,11 +25,15 @@ def main(sources=("remotive", "adzuna"), graph_factory=setup, *, hosted=False, d
                     help="Remotive covers remote hiring regions. Adzuna supports city searches when configured.",
                 )
             with st.expander("Search options"):
-                country_label = "Country code for default currency" if hosted else "Country code for Adzuna and default currency"
-                country = st.text_input(country_label, "us", max_chars=2)
+                country = "us"
+                if not hosted:
+                    country = st.text_input("Country code for Adzuna or worldwide pay", "us", max_chars=2)
                 seniority = st.selectbox("Seniority", ["any", "junior", "mid", "senior", "lead"])
                 work_mode = "remote" if hosted else st.selectbox("Work mode", ["any", "remote", "hybrid", "on-site"])
-                salary_currency = st.text_input("Salary currency (optional)", max_chars=3)
+                salary_currency = st.text_input(
+                    "Salary currency (optional)", max_chars=3,
+                    help="Leave blank to use the search country’s currency. Worldwide defaults to USD.",
+                )
                 target = st.number_input("Target postings", min_value=1, max_value=20 if hosted else 250, value=default_target)
             launch = st.form_submit_button("Research market", type="primary")
         if launch:

@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--work-mode", default="any", choices=["any", "remote", "hybrid", "on-site"])
     parser.add_argument("--currency")
     parser.add_argument("--target", type=int, default=40)
-    parser.add_argument("--source", choices=["remotive", "adzuna"])
+    parser.add_argument("--source", choices=["remotive", "himalayas", "adzuna"])
     parser.add_argument("--output", type=Path, default=Path("runs/latest"))
     parser.add_argument("--answers", type=json.loads, help='Optional first-round answers as JSON, e.g. {"role":"Data Engineer"}')
     args = parser.parse_args()

@@ -215,7 +215,7 @@ def build_graph(
     def analyse_batch(batch: BatchState) -> dict:
         postings = batch["postings"]
         request = batch["request"]
-        currency = output_currency({"request": request})
+        currency = output_currency(request, client.source)
         findings = None
         if model is not None:
             prompt = (
