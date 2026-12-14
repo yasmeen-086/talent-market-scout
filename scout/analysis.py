@@ -11,6 +11,8 @@ from .schema import (
     SalaryBand, ScoutState,
 )
 
+MIN_PAY_DISCLOSURES = 5
+
 SKILL_NAMES = {
     "PostgreSQL": ("postgresql", "postgres"),
     "JavaScript": ("javascript", "js"),
@@ -258,16 +260,17 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
     ])
     context = f"{request.role} · {request.location}"
     employer_unit = "employer" if distinct == 1 else "employers"
+    recommended_band = band if len(salaries) >= MIN_PAY_DISCLOSURES else None
     summary = (
         f"The {source.title()} search found {size} relevant {postings_label(size)} for {context}, representing "
         f"{distinct} identifiable {employer_unit}. "
         + (f"{len(salaries)} postings supplied comparable pay in {currency}."
-           if band and len(salaries) >= 5 else "Pay evidence is too thin to recommend a salary band from this sample.")
+           if recommended_band else "Pay evidence is too thin to recommend a salary band from this sample.")
     )
     return MarketBrief(
         summary=summary, insights=insights,
         recommendations=Recommendations(
-            job_title=suggested_title, salary_band=band if len(salaries) >= 5 else None, lead_skills=lead_skills,
+            job_title=suggested_title, salary_band=recommended_band, lead_skills=lead_skills,
         ),
         hiring_outlook=outlook, outlook_reason=reason,
         run_notes=RunNotes(

@@ -2,34 +2,38 @@
 
 from pathlib import Path
 
-from .analysis import show_money
+from .analysis import MIN_PAY_DISCLOSURES, output_currency, show_money
 from .schema import MarketBrief
 
 
 def markdown(brief: MarketBrief) -> str:
     notes = brief.run_notes
     request = notes.request
+    rec = brief.recommendations
+    pay_count = sum(row.annual_midpoint is not None for row in brief.evidence)
     lines = [
-        f"# {request.role} · {request.location}", "", brief.summary,
-        "", "## Findings", "",
+        f"# {request.role} · {request.location}", "", brief.summary, "",
+        "## Recommendations", "", f"- **Job title** {rec.job_title}",
     ]
+    if rec.salary_band:
+        pay = rec.salary_band
+        lines.append(f"- **Annual salary band** {show_money(pay.p25, pay.currency)}–{show_money(pay.p75, pay.currency)} "
+                     f"with a median of {show_money(pay.median, pay.currency)}. "
+                     f"Based on {pay_count} comparable postings.")
+    else:
+        currency = output_currency({"request": request})
+        lines.append(f"- **Annual salary band** {pay_count} comparable {currency} disclosures. "
+                     f"The recommendation requires at least {MIN_PAY_DISCLOSURES}.")
+    skills = ", ".join(rec.lead_skills) if rec.lead_skills else "No skill had enough supporting postings."
+    lines.extend([f"- **Skills to lead with** {skills}", "", "## Findings", ""])
     for insight in brief.insights:
         unit = "posting" if insight.posting_count == 1 else "postings"
         ids = f" · {', '.join(insight.posting_ids[:6])}" if insight.posting_ids else ""
         if len(insight.posting_ids) > 6:
             ids += " and more (full IDs in JSON)"
         lines.append(f"- **{insight.confidence} · {insight.posting_count} {unit}** {insight.finding}{ids}")
-    rec = brief.recommendations
-    lines.extend(["", "## Recommendations", "", f"- **Job title** {rec.job_title}"])
-    if rec.salary_band:
-        pay = rec.salary_band
-        lines.append(f"- **Annual pay band** {show_money(pay.p25, pay.currency)}–{show_money(pay.p75, pay.currency)} "
-                     f"(median {show_money(pay.median, pay.currency)})")
-    else:
-        lines.append("- **Pay band** Insufficient comparable disclosures.")
-    skills = ", ".join(rec.lead_skills) if rec.lead_skills else "No skill had enough supporting postings."
     lines.extend([
-        f"- **Skills to lead with** {skills}", "", "## Hiring outlook", "",
+        "", "## Hiring outlook", "",
         f"**{brief.hiring_outlook}** · {brief.outlook_reason}",
         "", "## Run notes", "",
         f"- {notes.source.title()} · {notes.mode} · {notes.as_of}",

@@ -263,3 +263,29 @@ def test_remote_title_match_excludes_keyword_only_collisions():
     assert remote_title_matches("Senior Data Engineer", "Data Engineer")
     assert remote_title_matches("Software Engineer, Data Engineering", "Data Engineer")
     assert not remote_title_matches("Principal Electrical Engineer (Data Center)", "Data Engineer")
+
+
+@pytest.mark.parametrize("matching_currency", [4, 5])
+def test_recommended_salary_band_requires_five_comparable_postings(matching_currency):
+    from scout.presentation import markdown
+
+    rows = [
+        posting(index).model_copy(update={
+            "native_salary_low": 80_000 + index * 10_000,
+            "native_salary_high": 100_000 + index * 10_000,
+            "native_currency": "USD" if index < matching_currency else "EUR",
+        })
+        for index in range(10)
+    ]
+    graph = build_graph(Feed(rows), Model(), as_of=TODAY, limit_to_target=True)
+    _, state = start(graph, HiringRequest(role="Data Engineer", location="Worldwide", target=10))
+    brief = state["brief"]
+    report = markdown(brief)
+    assert brief.run_notes.postings_analysed == 10
+    if matching_currency == 5:
+        pay = brief.recommendations.salary_band
+        assert (pay.p25, pay.median, pay.p75) == (100_000, 110_000, 120_000)
+        assert "Based on 5 comparable postings." in report
+    else:
+        assert brief.recommendations.salary_band is None
+        assert "4 comparable USD disclosures. The recommendation requires at least 5." in report

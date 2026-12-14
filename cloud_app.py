@@ -20,4 +20,4 @@ def make_graph(_source):
 
 
 if __name__ == "__main__":
-    main(("himalayas",), make_graph, hosted=True, default_target=5)
+    main(("himalayas",), make_graph, hosted=True, default_target=10)

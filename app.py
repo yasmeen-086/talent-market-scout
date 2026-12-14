@@ -11,7 +11,8 @@ def main(sources=("remotive", "adzuna"), graph_factory=setup, *, hosted=False, d
     st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="centered")
     st.title("Talent Market Scout")
     if hosted:
-        st.caption("Search remote jobs by candidate country or Worldwide. The first run may take a minute while the model starts.")
+        st.caption(f"Search remote jobs by candidate country or Worldwide. The default target is {default_target} relevant postings.")
+
 
     if "run" not in st.session_state:
         with st.form("intake"):
@@ -29,7 +30,7 @@ def main(sources=("remotive", "adzuna"), graph_factory=setup, *, hosted=False, d
                 seniority = st.selectbox("Seniority", ["any", "junior", "mid", "senior", "lead"])
                 work_mode = "remote" if hosted else st.selectbox("Work mode", ["any", "remote", "hybrid", "on-site"])
                 salary_currency = st.text_input("Salary currency (optional)", max_chars=3)
-                target = st.number_input("Target postings", min_value=1, max_value=10 if hosted else 250, value=default_target)
+                target = st.number_input("Target postings", min_value=1, max_value=20 if hosted else 250, value=default_target)
             launch = st.form_submit_button("Research market", type="primary")
         if launch:
             try:
