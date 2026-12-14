@@ -31,16 +31,46 @@ def setup(source=None):
     return build_graph(client, model)
 
 
-def start(graph, request: HiringRequest):
+def invoke(graph, inputs, config, on_progress=None):
+    if on_progress is None:
+        return graph.invoke(inputs, config=config)
+
+    state = {}
+    pending_count = finished = 0
+    for mode, update in graph.stream(inputs, config=config, stream_mode=["updates", "values"]):
+        if mode == "values":
+            state = update
+        elif "assess_request" in update and not update["assess_request"]["questions"]:
+            on_progress("Planning your search…")
+        elif "plan" in update:
+            on_progress("Searching the jobs API…")
+        elif "fetch" in update:
+            count = len(update["fetch"]["pending"])
+            pending_count, finished = count, 0
+            if count:
+                on_progress(f"Analysing {count} new postings for skills and pay…")
+        elif "analyse_batch" in update:
+            finished += 1
+            on_progress(f"Analysing {pending_count} postings · {finished} batches complete")
+        elif "broaden" in update:
+            on_progress("Broadening the search for more relevant postings…")
+        elif "pool" in update:
+            on_progress("Checking the size of the evidence sample…")
+        elif "write_brief" in update:
+            on_progress("Preparing your market brief…")
+    return state
+
+
+def start(graph, request: HiringRequest, *, on_progress=None):
     config = {"configurable": {"thread_id": uuid4().hex}, "max_concurrency": 3}
-    return config, graph.invoke({"request": request}, config=config)
+    return config, invoke(graph, {"request": request}, config, on_progress)
 
 
-def resume(graph, config, answers: dict[str, str]):
+def resume(graph, config, answers: dict[str, str], *, on_progress=None):
     snapshot = graph.get_state(config)
     if not any(task.interrupts for task in snapshot.tasks):
         raise ValueError("This graph thread has no pending clarification.")
-    return graph.invoke(Command(resume=answers), config=config)
+    return invoke(graph, Command(resume=answers), config, on_progress)
 
 
 def pending_questions(state: dict):

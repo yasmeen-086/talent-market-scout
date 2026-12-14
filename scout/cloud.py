@@ -71,7 +71,7 @@ def start_model() -> ChatOpenAI:
         raise RuntimeError("The hosted model runtime could not be unpacked.")
     command = [
         str(binary), "--model", str(model_path), "--jinja", "--host", "127.0.0.1",
-        "--port", "8097", "--ctx-size", "8192", "--parallel", "1",
+        "--port", "8097", "--ctx-size", "12288", "--parallel", "3",
         "--threads", "2", "--batch-size", "128", "--n-gpu-layers", "0", "--alias", MODEL_NAME,
     ]
     try:
@@ -86,7 +86,7 @@ def start_model() -> ChatOpenAI:
             if httpx.get(f"{SERVER}/health", timeout=2).is_success:
                 return ChatOpenAI(
                     base_url=f"{SERVER}/v1", model=MODEL_NAME, api_key="local", temperature=0,
-                    timeout=16, max_retries=0, max_tokens=430,
+                    timeout=10, max_retries=0, max_tokens=430,
                 )
         except httpx.HTTPError:
             pass

@@ -50,8 +50,8 @@ def main(sources=("remotive", "adzuna"), graph_factory=setup, *, hosted=False, d
             except (ValueError, ValidationError, RuntimeError) as exc:
                 st.error(str(exc))
             else:
-                with st.spinner("Checking the request and searching for postings…"):
-                    config, state = start(graph, request)
+                with st.status("Checking your request…") as progress:
+                    config, state = start(graph, request, on_progress=lambda label: progress.update(label=label))
                 st.session_state.run = (key, config, state)
                 st.rerun()
     else:
@@ -66,8 +66,11 @@ def main(sources=("remotive", "adzuna"), graph_factory=setup, *, hosted=False, d
                 answers = {question["field"]: st.text_input(question["prompt"]) for question in questions}
                 submit = st.form_submit_button("Resume research", type="primary")
             if submit:
-                with st.spinner("Resuming the saved research thread…"):
-                    state = resume(st.session_state[key], config, answers)
+                with st.status("Resuming the saved research thread…") as progress:
+                    state = resume(
+                        st.session_state[key], config, answers,
+                        on_progress=lambda label: progress.update(label=label),
+                    )
                 st.session_state.run = (key, config, state)
                 st.rerun()
         else:

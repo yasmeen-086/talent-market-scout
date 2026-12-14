@@ -331,3 +331,23 @@ def test_clarified_country_controls_which_salaries_reach_the_band():
     assert brief.run_notes.salary_currency == "GBP"
     assert brief.recommendations.salary_band.currency == "GBP"
     assert sum(row.annual_midpoint is not None for row in brief.evidence) == 5
+
+
+def test_progress_reports_search_and_analysis_after_same_thread_resume():
+    events = []
+    feed = Feed([posting(1), posting(2)])
+    graph = build_graph(feed, Model(), as_of=TODAY, batch_size=1)
+    config, state = start(
+        graph, HiringRequest(role="Engineer", location="Remote", target=2),
+        on_progress=events.append,
+    )
+    assert len(pending_questions(state)) == 2
+    assert not events and not feed.calls
+    state = resume(
+        graph, config, {"role": "Data Engineer", "location": "Worldwide"}, on_progress=events.append,
+    )
+    assert state["brief"].run_notes.postings_analysed == 2
+    assert "Searching the jobs API…" in events
+    assert "Analysing 2 new postings for skills and pay…" in events
+    assert "Analysing 2 postings · 2 batches complete" in events
+    assert events[-1] == "Preparing your market brief…"
