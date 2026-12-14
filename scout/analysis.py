@@ -248,8 +248,8 @@ def make_brief(state: ScoutState, source, mode, as_of: date, model_name: str | N
 
     if size < request.target:
         notes.append(f"Collected {size} of the {request.target} target postings. Treat this sample as directional.")
-    if source == "remotive":
-        notes.append("Remotive covers remote roles. The sample includes postings open worldwide or explicitly listing the requested region.")
+    if source in {"remotive", "himalayas"}:
+        notes.append(f"{source.title()} covers remote roles. The sample includes postings open worldwide or listing the requested location.")
     notes.extend([
         "Posting volume describes the fetched sample. It cannot estimate the total market or candidate supply.",
         "The outlook is a demand-side ad competition proxy. It omits candidate supply and time-to-fill.",

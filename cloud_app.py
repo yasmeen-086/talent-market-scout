@@ -10,13 +10,14 @@ from scout.jobs import JobsClient
 
 @st.cache_resource(show_spinner=False)
 def services():
-    return JobsClient("remotive"), start_model()
+    return JobsClient("himalayas"), start_model()
 
 
 def make_graph(_source):
     client, model = services()
-    return build_graph(client, model, structured_method="json_mode", batch_size=2)
+    return build_graph(client, model, structured_method="json_mode", batch_size=2,
+                       limit_to_target=True, analysis_attempts=1)
 
 
 if __name__ == "__main__":
-    main(("remotive",), make_graph, hosted=True, default_target=5)
+    main(("himalayas",), make_graph, hosted=True, default_target=5)

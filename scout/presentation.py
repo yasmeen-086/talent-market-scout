@@ -56,7 +56,9 @@ def markdown(brief: MarketBrief) -> str:
         link = f"[{row.id}](<{row.url}>)" if row.url else row.id
         lines.append(f"- {link} · {row.title} · {row.employer or 'Unknown employer'} · "
                      f"{row.location or 'Location unavailable'} · {row.posted or 'Date unavailable'}")
-    if notes.source == "remotive":
+    if notes.source == "himalayas":
+        lines.extend(["", "Source data from [Himalayas](https://himalayas.app/jobs)."])
+    elif notes.source == "remotive":
         lines.extend(["", "Source data from [Remotive](https://remotive.com/remote-jobs)."])
     return "\n".join(lines) + "\n"
 

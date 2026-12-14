@@ -5,7 +5,7 @@ from typing import Annotated, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
-Source = Literal["adzuna", "remotive"]
+Source = Literal["adzuna", "remotive", "himalayas"]
 Confidence = Literal["High", "Medium", "Low"]
 Outlook = Literal["Favourable", "Competitive", "Hard to fill"]
 

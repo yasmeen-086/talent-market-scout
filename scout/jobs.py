@@ -9,6 +9,7 @@ from time import sleep
 from urllib.parse import urlsplit
 
 import httpx
+import pycountry
 
 from .schema import HiringRequest, Posting, Source
 
@@ -79,11 +80,40 @@ def positive(value: object) -> float | None:
 
 
 def title_matches(title: str, query: str) -> bool:
-    words = terms(title).split()
-    wanted = terms(query).split()
+    def title_words(value: str) -> list[str]:
+        normalized = re.sub(r"\bfullstack\b", "full stack", terms(value))
+        if "full stack" in normalized:
+            normalized = re.sub(r"\b(?:developer|engineer|engineering)\b", "engineer", normalized)
+        return normalized.split()
+
+    words = title_words(title)
+    wanted = title_words(query)
     # Singular/plural variants are common across job titles.
     singular = {word.removesuffix("s") for word in words}
     return bool(wanted) and all(word.removesuffix("s") in singular for word in wanted)
+
+
+def remote_title_matches(title: str, query: str) -> bool:
+    phrase = terms(query)
+    if re.search(r"\bfull ?stack\b", phrase):
+        return title_matches(title, query)
+    if not phrase:
+        return False
+    pattern = re.escape(phrase)
+    if phrase.endswith(" engineer"):
+        pattern += "(?:ing)?"
+    return bool(re.search(rf"\b{pattern}\b", terms(title)))
+
+
+def remote_country(location: str):
+    name = terms(location)
+    aliases = {"u s": "US", "u s a": "US", "u k": "GB", "uk": "GB"}
+    if not name:
+        return None
+    try:
+        return pycountry.countries.lookup(aliases.get(name, location.strip()))
+    except LookupError:
+        return None
 
 
 def matches_seniority(posting: Posting, request: HiringRequest) -> bool:
@@ -126,7 +156,7 @@ class JobsClient:
                 raise JobsUnavailable(f"Jobs API returned HTTP {status}.")
             try:
                 payload = response.json()
-                key = "jobs" if self.source == "remotive" else "results"
+                key = "results" if self.source == "adzuna" else "jobs"
                 rows = payload[key]
                 if not isinstance(rows, list):
                     raise TypeError
@@ -140,6 +170,8 @@ class JobsClient:
     ) -> list[Posting]:
         if self.source == "remotive":
             return self._remotive(query, request, days, page, as_of)
+        if self.source == "himalayas":
+            return self._himalayas(query, request, days, page, as_of)
         return self._adzuna(query, request, days, page, as_of)
 
     def _adzuna(self, query, request, days, page, as_of) -> list[Posting]:
@@ -234,3 +266,57 @@ class JobsClient:
         output.sort(key=lambda posting: (posting.posted or "", posting.id), reverse=True)
         offset = (page - 1) * PAGE_SIZE
         return output[offset:offset + PAGE_SIZE]
+
+
+    def _himalayas(self, query, request, days, page, as_of) -> list[Posting]:
+        if request.work_mode not in {"any", "remote"}:
+            raise JobsUnavailable("Himalayas covers remote work.")
+        params = {"q": query, "page": page, "ai_training": "hide"}
+        country = remote_country(request.location)
+        if terms(request.location) == "worldwide":
+            params["worldwide"] = "true"
+        elif country:
+            params["country"] = country.alpha_2
+        else:
+            raise JobsUnavailable("Enter a candidate country or Worldwide for Himalayas.")
+        rows = self._get("https://himalayas.app/jobs/api/search", params)
+        postings = []
+        for row in rows:
+            title = clean(row.get("title"))
+            guid = safe_url(row.get("guid"))
+            published = posting_date(row.get("pubDate"))
+            expires = posting_date(row.get("expiryDate"))
+            if not guid or urlsplit(guid).hostname != "himalayas.app" or not remote_title_matches(title, request.role):
+                continue
+            if not published or not 0 <= (as_of - date.fromisoformat(published)).days <= days:
+                continue
+            if expires and date.fromisoformat(expires) < as_of:
+                continue
+            locations = row.get("locationRestrictions")
+            if not isinstance(locations, list):
+                continue
+            # Keep the original country constraint even if the provider broadens its keyword search.
+            if locations and (not country or not any(remote_country(str(part)) == country for part in locations)):
+                continue
+            currency = row.get("currency")
+            period = row.get("salaryPeriod")
+            factor = {"annual": 1, "hourly": 2080}.get(period) if isinstance(period, str) else None
+            low, high = positive(row.get("minSalary")), positive(row.get("maxSalary"))
+            if not factor or not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
+                low = high = None
+            candidate = Posting(
+                id=f"himalayas:{urlsplit(guid).path.strip('/')}",
+                source="himalayas",
+                title=title,
+                employer=clean(row.get("companyName")),
+                location=", ".join(str(part) for part in locations) or "Worldwide",
+                posted=published,
+                url=guid,
+                description=clean(row.get("description") or row.get("excerpt"), 1750),
+                native_salary_low=low * factor if low and factor else None,
+                native_salary_high=high * factor if high and factor else None,
+                native_currency=currency if low or high else None,
+            )
+            if matches_seniority(candidate, request):
+                postings.append(candidate)
+        return postings

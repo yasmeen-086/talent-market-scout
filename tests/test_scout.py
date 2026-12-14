@@ -6,7 +6,7 @@ import pytest
 
 from scout.analysis import get_evidence
 from scout.graph import build_graph
-from scout.jobs import JobsClient, JobsUnavailable
+from scout.jobs import JobsClient, JobsUnavailable, remote_title_matches
 from scout.runtime import pending_questions, resume, start
 from scout.schema import (
     BatchAnalysis, HiringRequest, PayMention, Posting, PostingAnalysis, SearchPlan, SkillMention,
@@ -221,3 +221,45 @@ def test_invalid_batch_ids_retry_then_report_fallback():
     assert model.calls == 2
     assert brief.run_notes.postings_analysed == 1
     assert any("Analysis fallback" in note for note in brief.run_notes.assumptions)
+
+
+def test_himalayas_search_preserves_country_and_matches_full_stack_titles(monkeypatch):
+    client = JobsClient("himalayas")
+    calls = []
+    example = {
+        "title": "Staff Full Stack Software Engineer",
+        "guid": "https://himalayas.app/companies/example/jobs/full-stack-engineer",
+        "companyName": "Example",
+        "locationRestrictions": ["United States"],
+        "pubDate": "2026-12-10",
+        "expiryDate": "2027-01-10",
+        "description": "<p>Experience with React and Python.</p>",
+        "minSalary": 100_000,
+        "maxSalary": 120_000,
+        "currency": "USD",
+        "salaryPeriod": "annual",
+    }
+
+    def get(url, params):
+        calls.append((url, params))
+        return [
+            example,
+            {**example, "title": "Java Developer"},
+            {**example, "locationRestrictions": ["Canada"]},
+            {**example, "expiryDate": "2026-12-11"},
+        ]
+
+    monkeypatch.setattr(client, "_get", get)
+    request = HiringRequest(role="Full-Stack Developer", location="United States", work_mode="remote")
+    postings = client.search(request.role, request, 30, 1, TODAY)
+    assert calls[0][1]["country"] == "US"
+    assert len(postings) == 1
+    assert postings[0].url == example["guid"]
+    assert postings[0].native_salary_low == 100_000
+    assert postings[0].native_salary_high == 120_000
+
+
+def test_remote_title_match_excludes_keyword_only_collisions():
+    assert remote_title_matches("Senior Data Engineer", "Data Engineer")
+    assert remote_title_matches("Software Engineer, Data Engineering", "Data Engineer")
+    assert not remote_title_matches("Principal Electrical Engineer (Data Center)", "Data Engineer")

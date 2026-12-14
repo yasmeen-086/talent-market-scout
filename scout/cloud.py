@@ -86,7 +86,7 @@ def start_model() -> ChatOpenAI:
             if httpx.get(f"{SERVER}/health", timeout=2).is_success:
                 return ChatOpenAI(
                     base_url=f"{SERVER}/v1", model=MODEL_NAME, api_key="local", temperature=0,
-                    timeout=35, max_retries=0, max_tokens=500,
+                    timeout=16, max_retries=0, max_tokens=430,
                 )
         except httpx.HTTPError:
             pass

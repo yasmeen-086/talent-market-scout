@@ -15,7 +15,7 @@ from openai import OpenAIError
 from pydantic import ValidationError
 
 from .analysis import get_evidence, make_brief, output_currency
-from .jobs import JobsClient, JobsUnavailable, terms, title_matches
+from .jobs import JobsClient, JobsUnavailable, remote_country, remote_title_matches, terms, title_matches
 from .schema import (
     BatchAnalysis, Clarification, Evidence, HiringRequest, MarketBrief, Posting, Question, ScoutState,
     SearchAttempt, SearchPlan,
@@ -55,6 +55,7 @@ class BatchState(TypedDict):
 def build_graph(
     client: JobsClient, model=None, *, checkpointer=None, as_of: date | None = None,
     mode="live", structured_method="function_calling", batch_size=BATCH_SIZE,
+    limit_to_target=False, analysis_attempts=2,
 ):
     def model_prompt(prompt: str, schema) -> SystemMessage:
         if structured_method == "json_mode":
@@ -75,7 +76,10 @@ def build_graph(
         if generic or role in {"n a", "unknown", "no preference", "the usual", "unsure"}:
             questions.append(Question(field="role", prompt="What specific role should I search for? For example, Data Engineer or Civil Engineer."))
         needs_location = location in VAGUE_LOCATIONS
-        if client.source == "remotive":
+        if client.source == "himalayas":
+            needs_location |= location != "worldwide" and remote_country(request.location) is None
+            location_prompt = "Which country is the remote worker based in? Enter a country or Worldwide."
+        elif client.source == "remotive":
             location_prompt = "Which region is the remote worker based in? Enter a country, region, or Worldwide."
         else:
             needs_location |= location in BROAD_LOCATIONS
@@ -176,6 +180,7 @@ def build_graph(
             for posting in seen.values() if posting.employer and posting.location
         }
         pending = []
+        remaining = max(1, request.target - len(state.get("evidence", [])))
         for (title, page), selected_by in selected.items():
             try:
                 postings = search_jobs.invoke({"title": title, "page": page})
@@ -187,7 +192,7 @@ def build_graph(
             history.append(SearchAttempt(query=title, location=location, days=days, page=page,
                                          returned=len(postings), selected_by=selected_by))
             for posting in postings:
-                if len(seen) >= MAX_CANDIDATES:
+                if len(seen) >= MAX_CANDIDATES or (limit_to_target and len(pending) >= remaining):
                     break
                 fingerprint = (terms(posting.title), terms(posting.employer), terms(posting.location))
                 if posting.id in seen or fingerprint in fingerprints:
@@ -196,6 +201,8 @@ def build_graph(
                     fingerprints.add(fingerprint)
                 seen[posting.id] = posting
                 pending.append(posting)
+            if limit_to_target and len(pending) >= remaining:
+                break
         return {"searches": history, "seen": seen, "pending": pending, "notes": notes}
 
     def dispatch(state: ScoutState):
@@ -223,7 +230,7 @@ def build_graph(
             payload = json.dumps({"request": request.model_dump(), "postings": [item.model_dump(
                 exclude={"native_salary_low", "native_salary_high", "native_currency", "url"}
             ) for item in postings]}, ensure_ascii=False)
-            for attempt in range(2):
+            for attempt in range(analysis_attempts):
                 try:
                     result = model.with_structured_output(BatchAnalysis, method=structured_method).invoke([
                         model_prompt(prompt if attempt == 0 else prompt + " Include all IDs, with empty skills when unsupported.", BatchAnalysis),
@@ -238,9 +245,10 @@ def build_graph(
         if findings is not None:
             return {"evidence": [get_evidence(posting, findings[posting.id], currency) for posting in postings
                                  if findings[posting.id].relevant]}
+        matches = remote_title_matches if client.source == "himalayas" else title_matches
         return {
             "evidence": [get_evidence(posting, None, currency) for posting in postings
-                         if title_matches(posting.title, request.role)],
+                         if matches(posting.title, request.role)],
             "notes": ["Analysis fallback used exact title tokens and a limited skill vocabulary; skills are directional."],
         }
 
