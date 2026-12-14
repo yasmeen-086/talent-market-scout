@@ -2,6 +2,8 @@
 
 Turn a role and hiring location into a short market brief backed by public job postings. The agent asks for clarification when it needs it, then reports posting volume, recency, employers, comparable pay, and requested skills. Each finding includes a confidence label and the posting IDs behind it.
 
+[Open the live Streamlit demo](https://yasmeen-scout-demo.streamlit.app/) · [Verified sample briefs](samples/)
+
 ## Run locally
 
 Use Python 3.11 or newer and an OpenAI API key with access to the configured model.
@@ -13,20 +15,20 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in `.env`. Defaults are `OPENAI_MODEL=gpt-4o-mini` and `JOBS_SOURCE=remotive`. Remotive requires no jobs API key and covers remote listings only. For city or metro searches, set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, select `--source adzuna`, and supply a supported two-letter `--country`.
+Set `OPENAI_API_KEY` in `.env`. Defaults are `OPENAI_MODEL=gpt-4o-mini` and `JOBS_SOURCE=remotive`. Both Remotive and Himalayas provide remote listings without a jobs API key. Use `--source himalayas` for the same job source as the hosted app. For city or metro searches, set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, select `--source adzuna`, and supply a supported two-letter `--country`.
 
 ```sh
-python -m scout --role "Full-Stack Developer" --location "United States" \
-  --source remotive --work-mode remote --target 2 --output runs/clear
+python -m scout --role "Data Engineer" --location "United States" \
+  --source himalayas --work-mode remote --target 10 --output runs/clear
 
 python -m scout --role "Engineer" --location "Remote" \
-  --source remotive --work-mode remote --target 5 --output runs/ambiguous
+  --source himalayas --work-mode remote --target 10 --output runs/ambiguous
 
 python -m scout --role "Data Analyst" --location "Bangalore" \
   --source adzuna --country in --currency INR --output runs/bangalore
 ```
 
-For the second command, try `Data Engineer` and `United States` at the prompts. The output directory receives `brief.md` and `brief.json`. Both formats come from the same Pydantic object. The JSON includes full posting IDs behind each finding, all countable evidence rows, and the search log. Live results vary as listings change.
+For the second command, try `Data Engineer` and `United Kingdom` at the prompts. The output directory receives `brief.md` and `brief.json`. Both formats come from the same Pydantic object. The JSON includes full posting IDs behind each finding, all countable evidence rows, and the search log. Live results vary as listings change.
 
 To run the optional web interface or the tests:
 
@@ -93,6 +95,6 @@ Sources and implementation references include the [Remotive API and attribution 
 
 ## Host the remote-jobs demo
 
-The Community Cloud entry point is `cloud_app.py`. It installs the root dependencies and starts a compact Qwen 2.5 model on the same Linux host. It downloads checksum-verified release assets on the first research request. No hosted inference credentials are needed. The hosted demo uses the [Himalayas remote jobs API](https://himalayas.app/docs/remote-jobs-api) for country-filtered search. It aims for 10 relevant postings by default, adjustable in Search options. Recommendations display the annual salary band and comparable posting count once five postings in the target currency qualify. The original sample briefs use Remotive and reflect that feed on their capture date. CPU inference and the first download can take longer than the local setup.
+The Community Cloud entry point is `cloud_app.py`. It installs the root dependencies and starts a compact Qwen 2.5 model on the same Linux host. It downloads checksum-verified release assets on the first research request. No hosted inference credentials are needed. The hosted demo uses the [Himalayas remote jobs API](https://himalayas.app/docs/remote-jobs-api) for country-filtered search. It aims for 10 relevant postings by default, adjustable in Search options. Recommendations display the annual salary band and comparable posting count once five postings in the target currency qualify. For a remote country search, salary defaults to that country’s currency. Worldwide uses USD in the hosted demo. The optional salary-currency field overrides these defaults. The saved samples use Himalayas and record their capture date and resolved salary currency. CPU inference and the first download can take longer than the local setup.
 
 Create a Streamlit Community Cloud app from `main`, select `cloud_app.py`, and choose Python 3.12 or newer. The original `app.py` entry point remains available for local use with either jobs provider. [Community Cloud deployment docs](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)

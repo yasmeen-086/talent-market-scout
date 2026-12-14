@@ -8,7 +8,7 @@ Target length: 2–3 minutes. Record your screen and narrate in your own words. 
 
 **0:25–0:55 · Pause and resume**
 
-Start with `Engineer` and `Remote`. Show the two questions. “Engineer is too broad, and remote work still has eligibility restrictions. This node calls `interrupt()`. The UI sends my answers back through `Command(resume=...)` with the same thread ID. The graph saves the answers and checks the request again.” Enter `Data Engineer` and `United States`. While it runs, show the corresponding saved sample.
+Start with `Engineer` and `Remote`. Show the two questions. “Engineer is too broad, and remote work still has eligibility restrictions. This node calls `interrupt()`. The UI sends my answers back through `Command(resume=...)` with the same thread ID. The graph saves the answers and checks the request again.” Enter `Data Engineer` and `United Kingdom`. Point out how the clarified country sets the pay currency to GBP. While it runs, show the corresponding saved sample.
 
 **0:55–1:25 · Tool calls and retrieval**
 
@@ -20,7 +20,7 @@ Open the clear-request brief. “Analysis uses small parallel batches. The model
 
 **2:00–2:30 · Discuss limits**
 
-“The public remote feed can be thin. This sample can describe observed postings and requires more evidence before recommending a pay band. The outlook describes competition for attention using ad activity. To estimate actual hiring difficulty I would add applicant and time-to-fill data. My first extension would be a labeled evaluation across different roles and geographies.”
+“The public remote feed can be thin. The pay band needs at least five comparable postings, and the briefing identifies the sample size. The outlook describes competition for attention using ad activity. To estimate actual hiring difficulty I would add applicant and time-to-fill data. My first extension would be a labeled evaluation across different roles and geographies.”
 
 ## Interview rehearsal
 

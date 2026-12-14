@@ -1,167 +1,196 @@
 {
-  "summary": "The Remotive search found 2 relevant postings for Full-Stack Developer · United States, representing 2 identifiable employers. Pay evidence is too thin to recommend a salary band from this sample.",
+  "summary": "The Himalayas search found 10 relevant postings for Data Engineer · United States, representing 10 identifiable employers. 8 postings supplied comparable pay in USD.",
   "insights": [
     {
-      "finding": "Found 2 unique relevant postings in the Remotive sample using a search window up to 60 days.",
-      "confidence": "Low",
-      "posting_count": 2,
+      "finding": "Found 10 unique relevant postings in the Himalayas sample using a search window up to 30 days.",
+      "confidence": "Medium",
+      "posting_count": 10,
       "posting_ids": [
-        "remotive:2091165",
-        "remotive:2091136"
+        "himalayas:companies/drivetrain/jobs/software-engineer-data-engineering",
+        "himalayas:companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+        "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+        "himalayas:companies/deckers-brands/jobs/data-engineering-lead",
+        "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+        "himalayas:companies/roi-agency/jobs/data-engineer-iv",
+        "himalayas:companies/exl/jobs/gcp-data-engineer",
+        "himalayas:companies/mantech/jobs/data-engineer",
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer",
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
       ]
     },
     {
-      "finding": "1 of 2 dated postings appeared in the past 14 days.",
-      "confidence": "Low",
-      "posting_count": 2,
+      "finding": "3 of 10 dated postings appeared in the past 14 days.",
+      "confidence": "Medium",
+      "posting_count": 10,
       "posting_ids": [
-        "remotive:2091165",
-        "remotive:2091136"
+        "himalayas:companies/drivetrain/jobs/software-engineer-data-engineering",
+        "himalayas:companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+        "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+        "himalayas:companies/deckers-brands/jobs/data-engineering-lead",
+        "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+        "himalayas:companies/roi-agency/jobs/data-engineer-iv",
+        "himalayas:companies/exl/jobs/gcp-data-engineer",
+        "himalayas:companies/mantech/jobs/data-engineer",
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer",
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
       ]
     },
     {
-      "finding": "Fluence International, Inc. appeared on 1 posting.",
+      "finding": "Aya Healthcare appeared on 1 posting.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091165"
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
       ]
     },
     {
-      "finding": "Lemon.io appeared on 1 posting.",
+      "finding": "Coinbase appeared on 1 posting.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091136"
+        "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform"
       ]
     },
     {
-      "finding": "1 of 2 postings (50%) disclosed identifiable pay.",
+      "finding": "Deckers Brands appeared on 1 posting.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "himalayas:companies/deckers-brands/jobs/data-engineering-lead"
+      ]
+    },
+    {
+      "finding": "8 of 10 postings (80%) disclosed identifiable pay.",
+      "confidence": "Medium",
+      "posting_count": 10,
+      "posting_ids": [
+        "himalayas:companies/drivetrain/jobs/software-engineer-data-engineering",
+        "himalayas:companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+        "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+        "himalayas:companies/deckers-brands/jobs/data-engineering-lead",
+        "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+        "himalayas:companies/roi-agency/jobs/data-engineer-iv",
+        "himalayas:companies/exl/jobs/gcp-data-engineer",
+        "himalayas:companies/mantech/jobs/data-engineer",
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer",
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
+      ]
+    },
+    {
+      "finding": "The median annual pay midpoint was USD 155,525. The middle 50% ran from USD 150,288 to USD 183,822.",
+      "confidence": "Low",
+      "posting_count": 8,
+      "posting_ids": [
+        "himalayas:companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+        "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+        "himalayas:companies/deckers-brands/jobs/data-engineering-lead",
+        "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+        "himalayas:companies/exl/jobs/gcp-data-engineer",
+        "himalayas:companies/mantech/jobs/data-engineer",
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer",
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
+      ]
+    },
+    {
+      "finding": "SQL appeared on 2 of 10 relevant postings.",
       "confidence": "Low",
       "posting_count": 2,
       "posting_ids": [
-        "remotive:2091165",
-        "remotive:2091136"
+        "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer"
       ]
     },
     {
-      "finding": "No postings supplied comparable annualised pay in USD.",
-      "confidence": "Low",
-      "posting_count": 0,
-      "posting_ids": []
-    },
-    {
-      "finding": "AWS appeared on 2 of 2 relevant postings.",
-      "confidence": "Low",
-      "posting_count": 2,
-      "posting_ids": [
-        "remotive:2091165",
-        "remotive:2091136"
-      ]
-    },
-    {
-      "finding": "React appeared on 2 of 2 relevant postings.",
-      "confidence": "Low",
-      "posting_count": 2,
-      "posting_ids": [
-        "remotive:2091165",
-        "remotive:2091136"
-      ]
-    },
-    {
-      "finding": "AWS Bedrock appeared on 1 of 2 relevant postings.",
+      "finding": "AI appeared on 1 of 10 relevant postings.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091165"
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
       ]
     },
     {
-      "finding": "Business impact appeared on 1 of 2 relevant postings.",
+      "finding": "AI-native team appeared on 1 of 10 relevant postings.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091136"
+        "himalayas:companies/aya-healthcare/jobs/principal-data-engineer"
       ]
     },
     {
-      "finding": "Data models appeared on 1 of 2 relevant postings.",
+      "finding": "business stakeholders appeared on 1 of 10 relevant postings.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091165"
+        "himalayas:companies/penn-interactive/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "Cloud Data Engineer appeared on 1 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "himalayas:companies/exl/jobs/gcp-data-engineer"
       ]
     }
   ],
   "recommendations": {
-    "job_title": "Full-Stack Developer",
-    "salary_band": null,
+    "job_title": "Data Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "p25": 150287.5,
+      "median": 155525.0,
+      "p75": 183822.12
+    },
     "lead_skills": [
-      "AWS",
-      "React"
+      "SQL"
     ]
   },
   "hiring_outlook": "Competitive",
   "outlook_reason": "Provisional planning label because the posting sample is too thin to rate hiring difficulty.",
   "run_notes": {
-    "source": "remotive",
+    "source": "himalayas",
     "mode": "live",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-14",
     "model": "qwen2.5-3b-instruct",
+    "salary_currency": "USD",
     "request": {
-      "role": "Full-Stack Developer",
+      "role": "Data Engineer",
       "location": "United States",
       "country": "us",
       "seniority": "any",
       "work_mode": "remote",
       "currency": null,
-      "target": 2
+      "target": 10
     },
     "clarification": [],
     "searches": [
       {
-        "query": "Full-Stack Developer",
+        "query": "Data Engineer",
         "location": "United States",
         "days": 30,
         "page": 1,
-        "returned": 1,
+        "returned": 9,
         "selected_by": "model",
         "error": null
       },
       {
-        "query": "Full-Stack Developer",
+        "query": "Data Engineer",
         "location": "United States",
         "days": 30,
         "page": 2,
-        "returned": 0,
+        "returned": 9,
         "selected_by": "default",
-        "error": null
-      },
-      {
-        "query": "Full-Stack Developer",
-        "location": "United States",
-        "days": 60,
-        "page": 1,
-        "returned": 2,
-        "selected_by": "default",
-        "error": null
-      },
-      {
-        "query": "Lead Developer",
-        "location": "United States",
-        "days": 60,
-        "page": 1,
-        "returned": 0,
-        "selected_by": "model",
         "error": null
       }
     ],
-    "postings_reviewed": 2,
-    "postings_analysed": 2,
-    "target": 2,
-    "broadening_rounds": 1,
+    "postings_reviewed": 10,
+    "postings_analysed": 10,
+    "target": 10,
+    "broadening_rounds": 0,
     "assumptions": [
-      "Remotive covers remote roles. The sample includes postings open worldwide or explicitly listing the requested region.",
+      "Analysis fallback used exact title tokens and a limited skill vocabulary; skills are directional.",
+      "Himalayas covers remote roles. The sample includes postings open worldwide or listing the requested location.",
       "Posting volume describes the fetched sample. It cannot estimate the total market or candidate supply.",
       "The outlook is a demand-side ad competition proxy. It omits candidate supply and time-to-fill.",
       "Hourly rates use 2,080 hours per year. Mixed, ambiguous and unsupported currencies are excluded without FX conversion.",
@@ -170,43 +199,132 @@
   },
   "evidence": [
     {
-      "id": "remotive:2091165",
-      "title": "Full-Stack Developer",
-      "employer": "Fluence International, Inc.",
-      "location": "Worldwide",
-      "posted": "2026-11-29",
-      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
-      "skills": [
-        "AWS",
-        "AWS Bedrock",
-        "Data models",
-        "Datadog",
-        "Documentation",
-        "LLM/AI features",
-        "Logging",
-        "React",
-        "Secure authentication",
-        "Third-party services"
-      ],
-      "pay_disclosed": true,
+      "id": "himalayas:companies/drivetrain/jobs/software-engineer-data-engineering",
+      "title": "Software Engineer (Data Engineering)",
+      "employer": "Drivetrain",
+      "location": "India, United States",
+      "posted": "2026-11-17",
+      "url": "https://himalayas.app/companies/drivetrain/jobs/software-engineer-data-engineering",
+      "skills": [],
+      "pay_disclosed": false,
       "annual_midpoint": null
     },
     {
-      "id": "remotive:2091136",
-      "title": "Senior React Full-stack Developer",
-      "employer": "Lemon.io",
-      "location": "LATAM, Europe, USA, Canada, APAC",
-      "posted": "2026-11-10",
-      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091136",
+      "id": "himalayas:companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+      "title": "Senior Databricks Data Engineer- Healthcare-REMOTE (Philadelphia, PA, US)",
+      "employer": "NTT DATA",
+      "location": "United States",
+      "posted": "2026-11-29",
+      "url": "https://himalayas.app/companies/nttdata/jobs/senior-databricks-data-engineer-healthcare-remote-philadelphia-pa-us",
+      "skills": [],
+      "pay_disclosed": true,
+      "annual_midpoint": 177602.0
+    },
+    {
+      "id": "himalayas:companies/west-4th-strategy/jobs/software-data-engineer",
+      "title": "Software / Data Engineer",
+      "employer": "West 4th Strategy",
+      "location": "United States",
+      "posted": "2026-12-01",
+      "url": "https://himalayas.app/companies/west-4th-strategy/jobs/software-data-engineer",
       "skills": [
-        "AWS",
-        "Business impact",
         "Python",
-        "React",
-        "Software development experience"
+        "SQL"
       ],
+      "pay_disclosed": true,
+      "annual_midpoint": 155000.0
+    },
+    {
+      "id": "himalayas:companies/deckers-brands/jobs/data-engineering-lead",
+      "title": "Data Engineering Lead",
+      "employer": "Deckers Brands",
+      "location": "United States",
+      "posted": "2026-11-30",
+      "url": "https://himalayas.app/companies/deckers-brands/jobs/data-engineering-lead",
+      "skills": [],
+      "pay_disclosed": true,
+      "annual_midpoint": 143650.0
+    },
+    {
+      "id": "himalayas:companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+      "title": "Senior Software Engineer, Data Engineering Platform",
+      "employer": "Coinbase",
+      "location": "United States",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/coinbase/jobs/senior-software-engineer-data-engineering-platform",
+      "skills": [],
+      "pay_disclosed": true,
+      "annual_midpoint": 202482.5
+    },
+    {
+      "id": "himalayas:companies/roi-agency/jobs/data-engineer-iv",
+      "title": "Data Engineer IV",
+      "employer": "ROI Agency",
+      "location": "United States",
+      "posted": "2026-11-24",
+      "url": "https://himalayas.app/companies/roi-agency/jobs/data-engineer-iv",
+      "skills": [],
       "pay_disclosed": false,
       "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/exl/jobs/gcp-data-engineer",
+      "title": "GCP Data Engineer",
+      "employer": "EXL",
+      "location": "United States",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/exl/jobs/gcp-data-engineer",
+      "skills": [
+        "Cloud Data Engineer"
+      ],
+      "pay_disclosed": true,
+      "annual_midpoint": 80000.0
+    },
+    {
+      "id": "himalayas:companies/mantech/jobs/data-engineer",
+      "title": "Data Engineer",
+      "employer": "ManTech",
+      "location": "United States",
+      "posted": "2026-12-13",
+      "url": "https://himalayas.app/companies/mantech/jobs/data-engineer",
+      "skills": [
+        "Data Engineer"
+      ],
+      "pay_disclosed": true,
+      "annual_midpoint": 156050.0
+    },
+    {
+      "id": "himalayas:companies/penn-interactive/jobs/senior-data-engineer",
+      "title": "Senior Data Engineer",
+      "employer": "Penn Interactive",
+      "location": "United States",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/penn-interactive/jobs/senior-data-engineer",
+      "skills": [
+        "business stakeholders",
+        "data driven projects",
+        "data engineers",
+        "data services team",
+        "professional sports",
+        "SQL"
+      ],
+      "pay_disclosed": true,
+      "annual_midpoint": 152500.0
+    },
+    {
+      "id": "himalayas:companies/aya-healthcare/jobs/principal-data-engineer",
+      "title": "Principal Data Engineer",
+      "employer": "Aya Healthcare",
+      "location": "United States",
+      "posted": "2026-11-26",
+      "url": "https://himalayas.app/companies/aya-healthcare/jobs/principal-data-engineer",
+      "skills": [
+        "AI",
+        "AI-native team",
+        "structured and unstructured data"
+      ],
+      "pay_disclosed": true,
+      "annual_midpoint": 222500.0
     }
   ]
 }

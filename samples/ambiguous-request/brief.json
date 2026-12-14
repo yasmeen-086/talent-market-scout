@@ -1,81 +1,158 @@
 {
-  "summary": "The Remotive search found 1 relevant posting for Data Engineer · United States, representing 1 identifiable employer. Pay evidence is too thin to recommend a salary band from this sample.",
+  "summary": "The Himalayas search found 10 relevant postings for Data Engineer · United Kingdom, representing 10 identifiable employers. Pay evidence is too thin to recommend a salary band from this sample.",
   "insights": [
     {
-      "finding": "Found 1 unique relevant posting in the Remotive sample using a search window up to 90 days.",
-      "confidence": "Low",
-      "posting_count": 1,
+      "finding": "Found 10 unique relevant postings in the Himalayas sample using a search window up to 30 days.",
+      "confidence": "Medium",
+      "posting_count": 10,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/alguna/jobs/data-engineer-first-data-hire",
+        "himalayas:companies/proton/jobs/senior-data-engineer-ai-native-data-layer",
+        "himalayas:companies/bluprintx/jobs/senior-data-engineer-customer-data",
+        "himalayas:companies/synthomer/jobs/data-engineer",
+        "himalayas:companies/all-your-bi/jobs/data-engineering-manager",
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/ensek/jobs/principal-data-engineer",
+        "himalayas:companies/hivex/jobs/data-engineer-2315119875",
+        "himalayas:companies/our-future-health/jobs/senior-data-engineer",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
       ]
     },
     {
-      "finding": "0 of 1 dated posting appeared in the past 14 days.",
-      "confidence": "Low",
-      "posting_count": 1,
+      "finding": "5 of 10 dated postings appeared in the past 14 days.",
+      "confidence": "Medium",
+      "posting_count": 10,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/alguna/jobs/data-engineer-first-data-hire",
+        "himalayas:companies/proton/jobs/senior-data-engineer-ai-native-data-layer",
+        "himalayas:companies/bluprintx/jobs/senior-data-engineer-customer-data",
+        "himalayas:companies/synthomer/jobs/data-engineer",
+        "himalayas:companies/all-your-bi/jobs/data-engineering-manager",
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/ensek/jobs/principal-data-engineer",
+        "himalayas:companies/hivex/jobs/data-engineer-2315119875",
+        "himalayas:companies/our-future-health/jobs/senior-data-engineer",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
       ]
     },
     {
-      "finding": "Lemon.io appeared on 1 posting.",
+      "finding": "AIDA Recruitment appeared on 1 posting.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden"
       ]
     },
     {
-      "finding": "0 of 1 posting (0%) disclosed identifiable pay.",
+      "finding": "Alguna appeared on 1 posting.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/alguna/jobs/data-engineer-first-data-hire"
       ]
     },
     {
-      "finding": "No postings supplied comparable annualised pay in USD.",
-      "confidence": "Low",
-      "posting_count": 0,
-      "posting_ids": []
-    },
-    {
-      "finding": "Airflow appeared on 1 of 1 relevant posting.",
+      "finding": "All Your BI appeared on 1 posting.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/all-your-bi/jobs/data-engineering-manager"
       ]
     },
     {
-      "finding": "AWS appeared on 1 of 1 relevant posting.",
+      "finding": "3 of 10 postings (30%) disclosed identifiable pay.",
+      "confidence": "Medium",
+      "posting_count": 10,
+      "posting_ids": [
+        "himalayas:companies/alguna/jobs/data-engineer-first-data-hire",
+        "himalayas:companies/proton/jobs/senior-data-engineer-ai-native-data-layer",
+        "himalayas:companies/bluprintx/jobs/senior-data-engineer-customer-data",
+        "himalayas:companies/synthomer/jobs/data-engineer",
+        "himalayas:companies/all-your-bi/jobs/data-engineering-manager",
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/ensek/jobs/principal-data-engineer",
+        "himalayas:companies/hivex/jobs/data-engineer-2315119875",
+        "himalayas:companies/our-future-health/jobs/senior-data-engineer",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "One posting supplied comparable annualised pay in GBP.",
       "confidence": "Low",
       "posting_count": 1,
       "posting_ids": [
-        "remotive:2091137"
+        "himalayas:companies/our-future-health/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "Airflow appeared on 2 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 2,
+      "posting_ids": [
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "Python appeared on 2 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 2,
+      "posting_ids": [
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "Spark appeared on 2 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 2,
+      "posting_ids": [
+        "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+        "himalayas:companies/devop-one/jobs/senior-data-engineer"
+      ]
+    },
+    {
+      "finding": "AWS appeared on 1 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "himalayas:companies/alguna/jobs/data-engineer-first-data-hire"
+      ]
+    },
+    {
+      "finding": "data platform appeared on 1 of 10 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 1,
+      "posting_ids": [
+        "himalayas:companies/ensek/jobs/principal-data-engineer"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Data Engineer",
     "salary_band": null,
-    "lead_skills": []
+    "lead_skills": [
+      "Airflow",
+      "Python",
+      "Spark"
+    ]
   },
   "hiring_outlook": "Competitive",
   "outlook_reason": "Provisional planning label because the posting sample is too thin to rate hiring difficulty.",
   "run_notes": {
-    "source": "remotive",
+    "source": "himalayas",
     "mode": "live",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-14",
     "model": "qwen2.5-3b-instruct",
+    "salary_currency": "GBP",
     "request": {
       "role": "Data Engineer",
-      "location": "United States",
+      "location": "United Kingdom",
       "country": "us",
       "seniority": "any",
       "work_mode": "remote",
       "currency": null,
-      "target": 5
+      "target": 10
     },
     "clarification": [
       {
@@ -83,73 +160,28 @@
         "answer": "Data Engineer"
       },
       {
-        "question": "Which region is the remote worker based in? Enter a country, region, or Worldwide.",
-        "answer": "United States"
+        "question": "Which country is the remote worker based in? Enter a country or Worldwide.",
+        "answer": "United Kingdom"
       }
     ],
     "searches": [
       {
         "query": "Data Engineer",
-        "location": "United States",
+        "location": "United Kingdom",
         "days": 30,
         "page": 1,
-        "returned": 0,
-        "selected_by": "model",
-        "error": null
-      },
-      {
-        "query": "Data Engineer",
-        "location": "United States",
-        "days": 30,
-        "page": 2,
-        "returned": 0,
-        "selected_by": "default",
-        "error": null
-      },
-      {
-        "query": "Data Engineer",
-        "location": "United States",
-        "days": 60,
-        "page": 1,
-        "returned": 1,
-        "selected_by": "default",
-        "error": null
-      },
-      {
-        "query": "Data Engineer",
-        "location": "United States",
-        "days": 60,
-        "page": 3,
-        "returned": 0,
-        "selected_by": "model",
-        "error": null
-      },
-      {
-        "query": "Data Engineer",
-        "location": "United States",
-        "days": 90,
-        "page": 1,
-        "returned": 1,
-        "selected_by": "default",
-        "error": null
-      },
-      {
-        "query": "Data Engineer",
-        "location": "United States",
-        "days": 90,
-        "page": 3,
-        "returned": 0,
+        "returned": 12,
         "selected_by": "model",
         "error": null
       }
     ],
-    "postings_reviewed": 1,
-    "postings_analysed": 1,
-    "target": 5,
-    "broadening_rounds": 2,
+    "postings_reviewed": 10,
+    "postings_analysed": 10,
+    "target": 10,
+    "broadening_rounds": 0,
     "assumptions": [
-      "Collected 1 of the 5 target postings. Treat this sample as directional.",
-      "Remotive covers remote roles. The sample includes postings open worldwide or explicitly listing the requested region.",
+      "Analysis fallback used exact title tokens and a limited skill vocabulary; skills are directional.",
+      "Himalayas covers remote roles. The sample includes postings open worldwide or listing the requested location.",
       "Posting volume describes the fetched sample. It cannot estimate the total market or candidate supply.",
       "The outlook is a demand-side ad competition proxy. It omits candidate supply and time-to-fill.",
       "Hourly rates use 2,080 hours per year. Mixed, ambiguous and unsupported currencies are excluded without FX conversion.",
@@ -158,15 +190,129 @@
   },
   "evidence": [
     {
-      "id": "remotive:2091137",
-      "title": "Senior Data Engineer",
-      "employer": "Lemon.io",
-      "location": "LATAM, Europe, USA, Canada, APAC",
-      "posted": "2026-11-11",
-      "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+      "id": "himalayas:companies/alguna/jobs/data-engineer-first-data-hire",
+      "title": "Data Engineer (First Data Hire)",
+      "employer": "Alguna",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, South Africa, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/alguna/jobs/data-engineer-first-data-hire",
+      "skills": [
+        "AWS",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/proton/jobs/senior-data-engineer-ai-native-data-layer",
+      "title": "Senior Data Engineer (AI-Native) — Data Layer",
+      "employer": "Proton",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/proton/jobs/senior-data-engineer-ai-native-data-layer",
+      "skills": [],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/bluprintx/jobs/senior-data-engineer-customer-data",
+      "title": "Senior Data Engineer, Customer & Data",
+      "employer": "Bluprintx",
+      "location": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/bluprintx/jobs/senior-data-engineer-customer-data",
+      "skills": [],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/synthomer/jobs/data-engineer",
+      "title": "Data Engineer",
+      "employer": "Synthomer",
+      "location": "Belgium, Czechia, France, Germany, Italy, Netherlands, Poland, Portugal, United Kingdom",
+      "posted": "2026-12-06",
+      "url": "https://himalayas.app/companies/synthomer/jobs/data-engineer",
+      "skills": [],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/all-your-bi/jobs/data-engineering-manager",
+      "title": "Data Engineering Manager",
+      "employer": "All Your BI",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "posted": "2026-12-12",
+      "url": "https://himalayas.app/companies/all-your-bi/jobs/data-engineering-manager",
+      "skills": [],
+      "pay_disclosed": true,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/aida-recruitment/jobs/data-engineer-sweden",
+      "title": "Data Engineer (Sweden)",
+      "employer": "AIDA Recruitment",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "posted": "2026-12-09",
+      "url": "https://himalayas.app/companies/aida-recruitment/jobs/data-engineer-sweden",
       "skills": [
         "Airflow",
-        "AWS"
+        "Git",
+        "Google Cloud",
+        "Python",
+        "Spark"
+      ],
+      "pay_disclosed": true,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/ensek/jobs/principal-data-engineer",
+      "title": "Principal Data Engineer",
+      "employer": "ENSEK",
+      "location": "United Kingdom",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/ensek/jobs/principal-data-engineer",
+      "skills": [
+        "data platform",
+        "data products"
+      ],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/hivex/jobs/data-engineer-2315119875",
+      "title": "Data Engineer",
+      "employer": "Hivex",
+      "location": "Worldwide",
+      "posted": "2026-12-11",
+      "url": "https://himalayas.app/companies/hivex/jobs/data-engineer-2315119875",
+      "skills": [],
+      "pay_disclosed": false,
+      "annual_midpoint": null
+    },
+    {
+      "id": "himalayas:companies/our-future-health/jobs/senior-data-engineer",
+      "title": "Senior Data Engineer",
+      "employer": "Our Future Health",
+      "location": "United Kingdom",
+      "posted": "2026-11-19",
+      "url": "https://himalayas.app/companies/our-future-health/jobs/senior-data-engineer",
+      "skills": [],
+      "pay_disclosed": true,
+      "annual_midpoint": 74000.0
+    },
+    {
+      "id": "himalayas:companies/devop-one/jobs/senior-data-engineer",
+      "title": "(Senior) Data Engineer",
+      "employer": "Devop.One",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "posted": "2026-12-11",
+      "url": "https://himalayas.app/companies/devop-one/jobs/senior-data-engineer",
+      "skills": [
+        "Airflow",
+        "Python",
+        "Spark",
+        "SQL"
       ],
       "pay_disclosed": false,
       "annual_midpoint": null

@@ -1,10 +1,10 @@
 # Sample runs
 
-Both runs used the live Remotive jobs API and Qwen 2.5 3B Instruct through a local OpenAI-compatible endpoint on 12 December 2026. The posted titles and URLs are preserved for traceability. Remotive’s public feed changes over time.
+Both runs queried the live Himalayas jobs API on 14 December 2026 and used Qwen 2.5 3B Instruct through a local OpenAI-compatible endpoint. Each brief records the resolved salary currency, the search log, and links to the postings behind its findings. Live results vary as listings change.
 
-| Path | Request | Brief |
-| --- | --- | --- |
-| Clear | Full-Stack Developer · United States | [Markdown](clear-request/brief.md) · [JSON](clear-request/brief.json) |
-| Ambiguous | Engineer · Remote. Resolved to Data Engineer · United States. | [Markdown](ambiguous-request/brief.md) · [JSON](ambiguous-request/brief.json) |
+| Path | Request | Result | Brief |
+| --- | --- | --- | --- |
+| Clear | Data Engineer · United States | 10 postings, 8 comparable USD salaries, and an annual salary band | [Markdown](clear-request/brief.md) · [JSON](clear-request/brief.json) |
+| Ambiguous | Engineer · Remote, clarified to Data Engineer · United Kingdom | 10 postings, two recorded answers, and automatic GBP selection. One comparable disclosure was below the five-posting threshold. | [Markdown](ambiguous-request/brief.md) · [JSON](ambiguous-request/brief.json) |
 
-The ambiguous run includes both questions and answers, the two broadening rounds, and the reason the remaining evidence supports a directional outlook only. Neither run had enough comparable salary data to recommend a pay band.
+Both runs report where skill analysis used the fallback. The salary figures come from the comparable pay evidence recorded for each posting.
